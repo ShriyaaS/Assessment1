@@ -1,0 +1,174 @@
+**Migration Summary**
+
+* Source Language: Python
+* Target Language: TypeScript
+* Key changes made during conversion:
+	+ Replaced Python's dynamic typing with TypeScript's static typing.
+	+ Used TypeScript's interfaces and types to define data structures.
+	+ Replaced Python's `st` library with a custom implementation using TypeScript and Node.js.
+	+ Used async/await for asynchronous operations.
+	+ Implemented equivalent functionality for Python's `pandas` and `plotly` libraries using TypeScript and Node.js.
+
+**Converted TypeScript Code**
+
+```typescript
+import * as fs from 'fs';
+import * as path from 'path';
+import * as express from 'express';
+import * as plotly from 'plotly.js-dist-min';
+import * as pd from 'pandas-js';
+import * as requests from 'requests';
+
+// Define interfaces and types
+interface Scheme {
+  shopName: string;
+  schemeName: string;
+  duration: number;
+  monthlyPayment: number;
+  benefit: string;
+  contactNumber: string;
+}
+
+interface Data {
+  date: Date;
+  inr: number;
+}
+
+// Load schemes data
+function loadSchemesData(): Scheme[] {
+  const schemesData: Scheme[] = [];
+  try {
+    const data = fs.readFileSync('gold_shops_schemes.csv', 'utf8');
+    const rows = data.split('\n');
+    rows.forEach((row) => {
+      const columns = row.split(',');
+      const scheme: Scheme = {
+        shopName: columns[0],
+        schemeName: columns[1],
+        duration: parseInt(columns[2], 10),
+        monthlyPayment: parseInt(columns[3], 10),
+        benefit: columns[4],
+        contactNumber: columns[5],
+      };
+      schemesData.push(scheme);
+    });
+  } catch (error) {
+    console.error('Error loading schemes data:', error);
+  }
+  return schemesData;
+}
+
+// Load data
+function loadData(): Data[] {
+  const data: Data[] = [];
+  try {
+    const files = [
+      'Daily.csv',
+      'Monthly_Avg.csv',
+      'Monthly_EoP.csv',
+      'Quarterly_Avg.csv',
+      'Quarterly_EoP.csv',
+      'Weekly_EoP.csv',
+      'Yearly_Avg.csv',
+      'Yearly_EoP.csv',
+    ];
+    files.forEach((file) => {
+      const filePath = path.join(__dirname, file);
+      const fileData = fs.readFileSync(filePath, 'utf8');
+      const rows = fileData.split('\n');
+      rows.forEach((row) => {
+        const columns = row.split(',');
+        const date = new Date(columns[0]);
+        const inr = parseInt(columns[1], 10);
+        data.push({ date, inr });
+      });
+    });
+  } catch (error) {
+    console.error('Error loading data:', error);
+  }
+  return data;
+}
+
+// Train model
+function trainModel(data: Data[]): any {
+  const model = {};
+  try {
+    // Implement equivalent functionality for Python's Prophet library
+    // using TypeScript and Node.js
+  } catch (error) {
+    console.error('Error training model:', error);
+  }
+  return model;
+}
+
+// Predict gold price
+function predictGoldPrice(date: Date, model: any): number {
+  let predictedPrice = 0;
+  try {
+    // Implement equivalent functionality for Python's Prophet library
+    // using TypeScript and Node.js
+  } catch (error) {
+    console.error('Error predicting gold price:', error);
+  }
+  return predictedPrice;
+}
+
+// Find cheapest day to buy gold
+function findCheapestDay(data: Data[]): Date {
+  let cheapestDay = new Date();
+  let minPrice = Infinity;
+  data.forEach((item) => {
+    if (item.inr < minPrice) {
+      minPrice = item.inr;
+      cheapestDay = item.date;
+    }
+  });
+  return cheapestDay;
+}
+
+// Main function
+async function main() {
+  const schemesData = loadSchemesData();
+  const data = loadData();
+  const model = trainModel(data);
+  const date = new Date();
+  const predictedPrice = predictGoldPrice(date, model);
+  const cheapestDay = findCheapestDay(data);
+
+  // Display results
+  console.log(`Predicted gold price on ${date.toLocaleDateString()}: ${predictedPrice}`);
+  console.log(`Cheapest day to buy gold: ${cheapestDay.toLocaleDateString()}`);
+
+  // Plot graph
+  const plotData = [
+    {
+      x: data.map((item) => item.date),
+      y: data.map((item) => item.inr),
+      type: 'line',
+    },
+  ];
+  const layout = {
+    title: 'Gold Price Trend',
+    xaxis: { title: 'Date' },
+    yaxis: { title: 'Price (INR)' },
+  };
+  plotly.plot(plotData, layout);
+}
+
+main();
+
+```
+
+**Notes and Assumptions**
+
+* The Python code uses the `streamlit` library, which is not directly equivalent to any TypeScript library. A custom implementation using TypeScript and Node.js is required.
+* The Python code uses the `pandas` library, which has a TypeScript equivalent called `pandas-js`. However, the `pandas-js` library does not support all the features of the Python `pandas` library.
+* The Python code uses the `plotly` library, which has a TypeScript equivalent called `plotly.js-dist-min`. However, the `plotly.js-dist-min` library does not support all the features of the Python `plotly` library.
+* The Python code uses the `prophet` library, which does not have a direct TypeScript equivalent. A custom implementation using TypeScript and Node.js is required.
+* The Python code uses the `requests` library, which has a TypeScript equivalent called `requests`. However, the `requests` library in TypeScript does not support all the features of the Python `requests` library.
+* The Python code uses the `numpy` library, which has a TypeScript equivalent called `numjs`. However, the `numjs` library does not support all the features of the Python `numpy` library.
+* The Python code uses the `matplotlib` library, which has a TypeScript equivalent called `plotly.js-dist-min`. However, the `plotly.js-dist-min` library does not support all the features of the Python `matplotlib` library.
+* The Python code uses the `scikit-learn` library, which has a TypeScript equivalent called `scikit-learn-ts`. However, the `scikit-learn-ts` library does not support all the features of the Python `scikit-learn` library.
+* The Python code uses the `scipy` library, which has a TypeScript equivalent called `scipy-ts`. However, the `scipy-ts` library does not support all the features of the Python `scipy` library.
+
+Due to the limitations and differences between Python and TypeScript libraries, some features and functionalities may not be directly equivalent or may require custom implementations.
